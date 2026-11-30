@@ -1,1 +1,167 @@
 
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOSJE 001</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101318;
+ color:#eee;
+ font-family:Arial,sans-serif;
+ padding:20px;
+}
+.container{max-width:650px;margin:auto}
+header{text-align:center;border-bottom:1px solid #444;padding:20px}
+h1{color:#d8b36a;letter-spacing:5px;font-size:32px}
+.subtitle{color:#aaa;letter-spacing:2px}
+.card{
+ background:#1b2028;
+ border:1px solid #3b414b;
+ border-radius:12px;
+ padding:18px;
+ margin:18px 0;
+}
+h2{color:#d8b36a;font-size:19px}
+button{
+ background:#a77c3e;
+ color:white;
+ border:0;
+ border-radius:7px;
+ padding:13px;
+ width:100%;
+ margin:7px 0;
+ font-size:16px;
+ cursor:pointer;
+}
+button:hover{background:#c59b5c}
+button:disabled{background:#444;color:#aaa}
+.clue{
+ background:#252c36;
+ padding:13px;
+ border-left:3px solid #d8b36a;
+ margin:10px 0;
+ border-radius:5px;
+}
+.person{
+ border:1px solid #454c58;
+ padding:13px;
+ border-radius:8px;
+ margin:10px 0;
+}
+.small{color:#aaa;font-size:13px}
+#result{line-height:1.6}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<div class="subtitle">POLICIJSKI ARHIV • TAJNI PREDMET</div>
+<h1>DOSJE 001</h1>
+<p>NESTANAK U 21:17</p>
+<div class="small">STATUS: OTVORENA ISTRAGA</div>
+</header>
+
+<div class="card">
+<h2>📁 SLUČAJ</h2>
+<p>U 21:17 nestala je Petra iz zaključane zgrade.</p>
+<p>Policija je pronašla tri osobe koje su posljednje bile u njezinoj blizini.</p>
+<p>Tvoj zadatak je pronaći krivca prije nego što bude prekasno.</p>
+</div>
+
+<div class="card">
+<h2>🔎 DOKAZI</h2>
+<p>Otvori sve tragove i pažljivo ih prouči.</p>
+
+<div id="clues">
+<button onclick="showClue(0)">DOKAZ 01 – Sigurnosna kamera</button>
+<button onclick="showClue(1)">DOKAZ 02 – Otisci stopala</button>
+<button onclick="showClue(2)">DOKAZ 03 – Telefonska poruka</button>
+</div>
+
+<div id="clueText"></div>
+</div>
+
+<div class="card">
+<h2>🕵️ OSUMNJIČENI</h2>
+
+<div class="person">
+<strong>ANA</strong>
+<p class="small">Petina prijateljica. Tvrdi da je otišla u 20:45.</p>
+<button onclick="question('Ana')">ISPITAJ ANU</button>
+</div>
+
+<div class="person">
+<strong>MARKO</strong>
+<p class="small">Domar zgrade. Ima pristup svim prostorijama.</p>
+<button onclick="question('Marko')">ISPITAJ MARKA</button>
+</div>
+
+<div class="person">
+<strong>IVAN</strong>
+<p class="small">Petrin susjed. Kaže da nije izlazio iz stana.</p>
+<button onclick="question('Ivan')">ISPITAJ IVANA</button>
+</div>
+
+<div id="interview"></div>
+</div>
+
+<div class="card">
+<h2>⚖️ ZAVRŠNA OPTUŽBA</h2>
+<p>Tko je odgovoran za Petrin nestanak?</p>
+<button onclick="accuse('Ana')">OPTUŽUJEM ANU</button>
+<button onclick="accuse('Marko')">OPTUŽUJEM MARKA</button>
+<button onclick="accuse('Ivan')">OPTUŽUJEM IVANA</button>
+<div id="result"></div>
+</div>
+
+<footer>DOSJE 001 • TAJNA ISTRAGA<br>Svaki trag je važan.</footer>
+</div>
+
+<script>
+let found=[false,false,false];
+
+const clues=[
+"Na snimci se vidi kako je netko koristio Markovu karticu za ulazak u zgradu točno u 21:17.",
+"Blatni otisci vode prema stražnjem izlazu. Veličina obuće odgovara Markovim cipelama.",
+"Na Petrinom telefonu pronađena je poruka: 'Ako mi se nešto dogodi, provjeri tko je imao pristup zgradi.'"
+];
+
+function showClue(n){
+ found[n]=true;
+ document.getElementById("clueText").innerHTML=
+ '<div class="clue"><strong>'+clues[n]+'</strong></div>';
+ document.getElementById("clues").children[n].disabled=true;
+}
+
+function question(name){
+ let answers={
+ Ana:"Otišla sam prije devet sati. Nisam se vraćala u zgradu.",
+ Marko:"Nisam bio tamo u 21:17. Moja kartica? Vjerojatno ju je netko posudio.",
+ Ivan:"Čuo sam vrata oko devet i dvadeset, ali nisam nikoga vidio."
+ };
+ document.getElementById("interview").innerHTML=
+ '<div class="clue"><strong>ISPITIVANJE: '+name.toUpperCase()+'</strong><p>'+answers[name]+'</p></div>';
+}
+
+function accuse(name){
+ let result=document.getElementById("result");
+ if(!found.every(Boolean)){
+ result.innerHTML="<p>⚠️ Nisi pregledala sve dokaze! Prvo istraži sva tri traga.</p>";
+ return;
+ }
+ if(name==="Marko"){
+ result.innerHTML="<h2>🎉 SLUČAJ RIJEŠEN!</h2><p>Točno! Marko je lagao o svom kretanju. Njegova kartica korištena je u 21:17, a otisci stopala povezali su ga sa stražnjim izlazom.</p><p><strong>Čestitamo, detektivko! Otkrila si istinu!</strong></p>";
+ }else{
+ result.innerHTML="<h2>❌ POGREŠNA OPTUŽBA</h2><p>"+name+" nije odgovoran. Vrati se dokazima i pokušaj ponovno.</p>";
+ }
+}
+</script>
+</body>
+</html>
